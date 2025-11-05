@@ -1,0 +1,147 @@
+:root {
+    --sidebar-width: 256px;
+}
+
+.animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(10px) scale(0.98); } 
+    to { opacity: 1; transform: translateY(0) scale(1); } 
+}
+
+/* Toast Notification */
+@keyframes slideInUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; } }
+.toast {
+    animation: slideInUp 0.5s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+}
+
+/* Hamburger Menu Animation */
+.hamburger {
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    transition: all 0.25s;
+    position: relative;
+}
+.hamburger-top,
+.hamburger-middle,
+.hamburger-bottom {
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    top: 0;
+    left: 0;
+    background: #4a5568;
+    transform: rotate(0);
+    transition: all 0.5s;
+}
+.hamburger-middle {
+    transform: translateY(7px);
+}
+.hamburger-bottom {
+    transform: translateY(14px);
+}
+.hamburger.open .hamburger-top {
+    transform: rotate(45deg) translateY(6px) translateX(6px);
+}
+.hamburger.open .hamburger-middle {
+    display: none;
+}
+.hamburger.open .hamburger-bottom {
+    transform: rotate(-45deg) translateY(6px) translateX(-6px);
+}
+
+/* Shining Badge Animation */
+@keyframes shine {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+.shining-badge {
+    background: linear-gradient(to right, #10B981, #34D399, #A7F3D0, #34D399, #10B981);
+    background-size: 200% auto;
+    color: white;
+    animation: shine 2.5s linear infinite;
+}
+
+/* Pulse Animation for Live Events */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+.pulse-live {
+    animation: pulse 2s infinite;
+}
+
+/* General smooth transition class */
+.smooth-transition {
+    transition: all 0.3s ease-in-out;
+}
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+}
+
+/* Event Card Styles */
+.event-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-left: 4px solid;
+}
+.event-card.tech { border-left-color: #3b82f6; }
+.event-card.cultural { border-left-color: #8b5cf6; }
+.event-card.sports { border-left-color: #10b981; }
+.event-card.academic { border-left-color: #f59e0b; }
+.event-card.workshop { border-left-color: #ec4899; }
+
+/* Countdown Timer */
+.countdown-digit {
+    background: #1e293b;
+    color: white;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-weight: bold;
+    font-size: 0.875rem;
+}
+
+/* Responsive Table to Card CSS */
+@media (max-width: 768px) {
+    .responsive-table thead {
+        display: none;
+    }
+    .responsive-table tr {
+        display: block;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+     .responsive-table tr:last-child {
+        margin-bottom: 0;
+    }
+    .responsive-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border: none;
+    }
+     .responsive-table td:first-child {
+        padding-top: 0;
+    }
+     .responsive-table td:last-child {
+        padding-bottom: 0;
+    }
+    .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        text-transform: capitalize;
+        color: #4b5563;
+    }
+}
+
+/* Chart container styles */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
